@@ -13,58 +13,57 @@ class _LoginPageState extends State<LoginPage> {
   final TextEditingController _passwordController = TextEditingController();
 
   @override
-Widget build(BuildContext context) {
-  return Scaffold(
-    body: Center(
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.all(16),
-        child: Form(
-          key: _formKey,
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              _buildHeader(),
-              const SizedBox(height: 40),
-              _buildEmailField(),
-              const SizedBox(height: 20),
-              _buildPasswordField(),
-              const SizedBox(height: 30),
-              _buildLoginButton(context),
-              const SizedBox(height: 20),
-              _buildSignupLink(context),
-            ],
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: const Color(0xFFE6F0FF), // 🎨 warna biru muda sesuai gambar
+      body: Center(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(16),
+          child: Form(
+            key: _formKey,
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                _buildHeader(),
+                const SizedBox(height: 40),
+                _buildEmailField(),
+                const SizedBox(height: 20),
+                _buildPasswordField(),
+                const SizedBox(height: 30),
+                _buildLoginButton(context),
+                const SizedBox(height: 20),
+                _buildSignupLink(context),
+              ],
+            ),
           ),
         ),
       ),
-    ),
-  );
-}
+    );
+  }
 
-// ⁡⁣⁣⁢bagian welcome back⁡
+  // Bagian Header (Welcome + Gambar)
   Widget _buildHeader() {
-    return const Column(
+    return Column(
       children: [
-        Text(
-          'Welcome Back!',
+        Image.asset(
+          'assets/image/image1.png',
+          height: 180,
+        ),
+        const SizedBox(height: 20),
+        const Text(
+          'Welcome to Belanja.in',
           style: TextStyle(
             fontSize: 32,
             fontWeight: FontWeight.bold,
-          color: Color.fromARGB(255, 0, 98, 255),
+            color: Color(0xFF0062FF),
           ),
         ),
-        SizedBox(height: 10),
-        Text(
-          'Login to your account',
-          style: TextStyle(fontSize: 18,
-          color: Color.fromARGB(255, 0, 98, 255),
-           ),
-        ),
+        const SizedBox(height: 10),
       ],
     );
   }
 
-
-// ⁡⁣⁣⁢bagian Email ⁡
+  // Bagian Email
   Widget _buildEmailField() {
     return TextFormField(
       controller: _emailController,
@@ -72,10 +71,15 @@ Widget build(BuildContext context) {
         labelText: 'Email',
         prefixIcon: const Icon(
           Icons.email,
-          color: Color.fromARGB(255, 0, 98, 255),
+          color: Color(0xFF0062FF),
         ),
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(10),
+          borderRadius: BorderRadius.circular(12),
+          borderSide: const BorderSide(color: Color(0xFF0062FF)),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12),
+          borderSide: const BorderSide(color: Color(0xFF0062FF), width: 2),
         ),
       ),
       validator: (value) {
@@ -90,22 +94,26 @@ Widget build(BuildContext context) {
     );
   }
 
-
-  // ⁡⁣⁣⁢bagian ⁡⁣⁣⁢password⁡
+  // Bagian Password
   Widget _buildPasswordField() {
     return TextFormField(
       controller: _passwordController,
+      obscureText: true,
       decoration: InputDecoration(
         labelText: 'Password',
         prefixIcon: const Icon(
           Icons.lock,
-          color: Color.fromARGB(255, 0, 98, 255),
+          color: Color(0xFF0062FF),
         ),
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(10),
+          borderRadius: BorderRadius.circular(12),
+          borderSide: const BorderSide(color: Color(0xFF0062FF)),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12),
+          borderSide: const BorderSide(color: Color(0xFF0062FF), width: 2),
         ),
       ),
-      obscureText: true,
       validator: (value) {
         if (value == null || value.isEmpty) {
           return 'Password tidak boleh kosong';
@@ -118,46 +126,47 @@ Widget build(BuildContext context) {
     );
   }
 
-
-// ⁡⁣⁣⁢bagian tombol login ⁡
+  // Bagian Tombol Login
   Widget _buildLoginButton(BuildContext context) {
     return ElevatedButton(
       onPressed: () {
         if (_formKey.currentState!.validate()) {
-          Navigator.pushReplacementNamed(context, 'AccountPage');
+          Navigator.pushReplacementNamed(context, 'HomePage');
         }
       },
       style: ElevatedButton.styleFrom(
-        backgroundColor: const Color(0xFF4C53A5),
+        backgroundColor: const Color(0xFF0062FF),
         padding: const EdgeInsets.symmetric(horizontal: 80, vertical: 15),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(30),
         ),
+        elevation: 3,
       ),
       child: const Text(
         'Login',
         style: TextStyle(
           color: Colors.white,
           fontSize: 18,
+          fontWeight: FontWeight.w600,
         ),
       ),
     );
   }
 
-
-// ⁡⁣⁣⁢bagian Sign Up⁡
+  // Bagian Link Sign Up
   Widget _buildSignupLink(BuildContext context) {
     return TextButton(
       onPressed: () {
-        Navigator.pushNamed(context, '/');
+        Navigator.pushNamed(context, 'Register');
       },
       child: const Text(
         'Don\'t have an account? Sign Up',
         style: TextStyle(
-          color: Color.fromARGB(255, 0, 98, 255),
+          color: Color(0xFF0062FF),
+          fontSize: 15,
+          fontWeight: FontWeight.w500,
         ),
       ),
     );
   }
-
 }
